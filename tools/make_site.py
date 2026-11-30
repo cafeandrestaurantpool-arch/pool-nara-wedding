@@ -285,6 +285,12 @@ def main():
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(t)
     i18n.build_all(t_raw, out, SITE, "".join(card(p) for p in posts[:3]))
     # Google Analytics 4（全ページに1回だけ。予約・電話ボタンのクリックも記録）
+    # AI検索向け：llms.txt の最後に、最近の記事10本を自動で足す（src/base/llms.txt はそのまま）
+    lp = os.path.join(out, "llms.txt")
+    if os.path.exists(lp) and posts:
+        t = open(lp, encoding="utf-8").read().rstrip("\n")
+        t += "\n\n## 最近の記事（自動更新）\n" + "".join(f"- [{p['title']}]({SITE}/blog/{p['slug']}/)\n" for p in posts[:10])
+        open(lp, "w", encoding="utf-8").write(t)
     import analytics
     ga = analytics.add_ga4(out)
     print(f"OK: {len(posts)} 記事 -> {out}（GA4: {ga}ページ）")
