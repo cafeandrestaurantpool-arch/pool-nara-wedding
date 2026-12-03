@@ -1,3 +1,5 @@
-# Netlify: ビルドはしません。site/ フォルダの中身をそのまま公開します。
+# Netlify: 2026-11-01 から本番は GitHub Pages。Netlify は旧アドレスからの転送（site/_redirects の 301）だけに使う。
+# このファイルが変わったときだけ Netlify で公開する（ふだんの記事更新では Netlify の無料枠を使わない）。
 [build]
   publish = "site"
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- netlify.toml"
