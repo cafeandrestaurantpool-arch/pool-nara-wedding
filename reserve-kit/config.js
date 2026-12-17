@@ -24,8 +24,8 @@ window.RESERVE_CONFIG = {
     line: '#e2ddd3',
     accent: '#7b5a3c',
     onAccent: '#ffffff',
-    font: "'Zen Kaku Gothic New', 'Hiragino Sans', 'Noto Sans JP', sans-serif",
-    fontUrl: 'https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap'
+    font: "'Noto Sans JP', 'Hiragino Sans', sans-serif",
+    fontUrl: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap'
   },
 
   // 予約画面で選べるプラン。consult: true は「相談」として受け付け、席は押さえません（お店から連絡）。
